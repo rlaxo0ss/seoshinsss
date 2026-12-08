@@ -1,1 +1,958 @@
 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIT QUEST - 운동 퀘스트</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+:root {
+  --bg: #0d0b19;
+  --card: #19162a;
+  --purple: #9b70ff;
+  --green: #45f0ad;
+  --white: #f7f4ff;
+  --muted: #9b96b0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 15px 50px;
+  background:
+    radial-gradient(ellipse at top, #292044 0%, transparent 55%),
+    var(--bg);
+  color: var(--white);
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.logo {
+  font-family: Orbitron, sans-serif;
+  color: var(--green);
+  font-size: 13px;
+  letter-spacing: 5px;
+}
+
+h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(27px, 6vw, 43px);
+  margin: 12px 0;
+  text-shadow: 0 0 20px #9b70ff80;
+}
+
+header p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card {
+  background: linear-gradient(145deg, #211c36, #171426);
+  border: 1px solid #3a3154;
+  border-radius: 19px;
+  padding: 22px;
+  margin-bottom: 17px;
+  box-shadow: 0 8px 25px #00000030;
+}
+
+.card-title {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 17px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: #34244e;
+  font-size: 30px;
+  border: 1px solid var(--purple);
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-info strong {
+  font-size: 19px;
+}
+
+.level {
+  font-family: Orbitron;
+  font-size: 12px;
+  color: var(--green);
+  margin-top: 5px;
+}
+
+.exp-info {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  margin: 17px 0 7px;
+}
+
+.bar {
+  width: 100%;
+  height: 9px;
+  background: #39324d;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #8b61ff, #45f0ad);
+  transition: width .3s;
+}
+
+.timer-card {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.phase {
+  color: var(--green);
+  letter-spacing: 4px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.timer {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(55px, 13vw, 90px);
+  font-weight: 800;
+  margin: 20px 0;
+  letter-spacing: 2px;
+  text-shadow: 0 0 30px #9b70ff90;
+}
+
+.timer-bar {
+  max-width: 430px;
+  margin: auto;
+}
+
+.timer-bar .bar {
+  height: 11px;
+}
+
+.round-text {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 17px 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+button {
+  border: 0;
+  padding: 13px 23px;
+  border-radius: 11px;
+  font-weight: 900;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary {
+  background: var(--green);
+  color: #101b18;
+}
+
+.secondary {
+  background: #45365f;
+  color: white;
+}
+
+.danger {
+  background: #472634;
+  color: #ff9bb2;
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.setting {
+  background: #110f1e;
+  border: 1px solid #38304c;
+  border-radius: 12px;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.setting label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.setting input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--green);
+  text-align: center;
+  font-size: 24px;
+  font-family: Orbitron;
+  font-weight: bold;
+}
+
+.unit {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat {
+  text-align: center;
+  padding: 17px 5px;
+  background: #110f1e;
+  border-radius: 13px;
+  border: 1px solid #332b47;
+}
+
+.stat .number {
+  font-family: Orbitron;
+  font-size: 24px;
+  color: var(--green);
+}
+
+.stat small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 2px;
+  border-bottom: 1px solid #332b47;
+  font-size: 13px;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-item span:last-child {
+  color: var(--green);
+  font-family: Orbitron;
+  font-size: 12px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 18px;
+}
+
+.notice {
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.8;
+  margin-top: 25px;
+}
+
+@media(max-width: 500px) {
+  .settings {
+    gap: 7px;
+  }
+
+  .setting {
+    padding: 12px 5px;
+  }
+
+  .controls button {
+    padding: 12px 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="logo">FIT QUEST SYSTEM</div>
+  <h1>FIT QUEST</h1>
+  <p>YOUR BODY IS YOUR BEST CHARACTER.</p>
+</header>
+
+<!-- 프로필 -->
+<section class="card">
+
+  <div class="profile">
+    <div class="avatar">🏆</div>
+
+    <div class="profile-info">
+      <strong>MY PLAYER</strong>
+      <div class="level" id="levelText">LEVEL 1</div>
+    </div>
+  </div>
+
+  <div class="exp-info">
+    <span>EXPERIENCE POINT</span>
+    <span id="expText">0 / 100 EXP</span>
+  </div>
+
+  <div class="bar">
+    <div class="bar-fill" id="expBar"></div>
+  </div>
+
+</section>
+
+<!-- 타이머 -->
+<section class="card timer-card">
+
+  <div class="phase" id="phase">READY</div>
+
+  <div class="timer" id="timer">00:30</div>
+
+  <div class="timer-bar">
+    <div class="bar">
+      <div class="bar-fill" id="timerBar"></div>
+    </div>
+  </div>
+
+  <div class="round-text" id="roundText">
+    ROUND 0 / 3
+  </div>
+
+  <div class="controls">
+
+    <button class="primary" id="startBtn">
+      ▶ START
+    </button>
+
+    <button class="secondary" id="pauseBtn" disabled>
+      Ⅱ PAUSE
+    </button>
+
+    <button class="danger" id="resetBtn">
+      ↻ RESET
+    </button>
+
+  </div>
+
+</section>
+
+<!-- 설정 -->
+<section class="card">
+
+  <div class="card-title">⚙ QUEST SETTINGS</div>
+
+  <div class="settings">
+
+    <div class="setting">
+      <label>운동 시간</label>
+      <input type="number" id="workInput"
+        min="1" max="180" value="30">
+      <div class="unit">초</div>
+    </div>
+
+    <div class="setting">
+      <label>휴식 시간</label>
+      <input type="number" id="restInput"
+        min="1" max="300" value="15">
+      <div class="unit">초</div>
+    </div>
+
+    <div class="setting">
+      <label>운동 라운드</label>
+      <input type="number" id="roundInput"
+        min="1" max="20" value="3">
+      <div class="unit">회</div>
+    </div>
+
+  </div>
+
+  <p style="color:#9992aa;font-size:11px;margin-bottom:0">
+    ※ 타이머 시작 전에 시간을 설정할 수 있어요.
+  </p>
+
+</section>
+
+<!-- 통계 -->
+<section class="card">
+
+  <div class="card-title">📊 PLAYER STATUS</div>
+
+  <div class="stats">
+
+    <div class="stat">
+      <div class="number" id="todayCount">0</div>
+      <small>오늘 완료</small>
+    </div>
+
+    <div class="stat">
+      <div class="number" id="totalCount">0</div>
+      <small>전체 완료</small>
+    </div>
+
+    <div class="stat">
+      <div class="number" id="totalExp">0</div>
+      <small>총 EXP</small>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 기록 -->
+<section class="card">
+
+  <div class="card-title">🏅 QUEST HISTORY</div>
+
+  <div id="history">
+    <div class="empty">아직 완료한 퀘스트가 없어요.</div>
+  </div>
+
+</section>
+
+<div class="notice">
+  FIT QUEST v1.0<br>
+  운동은 무리하지 않고 자신의 컨디션에 맞춰 진행하세요.<br>
+  기록은 현재 사용 중인 브라우저에 저장됩니다.
+</div>
+
+</div>
+
+<script>
+
+// =============================
+// 데이터 및 저장
+// =============================
+
+const STORAGE_KEY = "fitQuestData";
+
+function today() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,"0");
+  const day = String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+}
+
+function loadData() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY)
+    );
+
+    if (
+      saved &&
+      Number.isFinite(saved.exp) &&
+      Number.isFinite(saved.total) &&
+      Array.isArray(saved.history)
+    ) {
+      return {
+        exp: Math.max(0, saved.exp),
+        total: Math.max(0, saved.total),
+        history: saved.history.slice(0, 100)
+          .filter(item =>
+            item &&
+            typeof item.date === "string" &&
+            Number.isFinite(item.exp)
+          )
+      };
+    }
+  } catch (e) {
+    console.warn("저장 데이터 읽기 실패", e);
+  }
+
+  return {
+    exp: 0,
+    total: 0,
+    history: []
+  };
+}
+
+let data = loadData();
+
+function saveData() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(data)
+    );
+  } catch(e) {
+    console.warn("저장 실패", e);
+  }
+}
+
+// =============================
+// 게임 상태
+// =============================
+
+let phase = "ready";
+let remaining = 30;
+let duration = 30;
+
+let currentRound = 0;
+let maxRounds = 3;
+
+let timerInterval = null;
+let isRunning = false;
+
+let workTime = 30;
+let restTime = 15;
+
+// =============================
+// HTML 요소
+// =============================
+
+const $ = id => document.getElementById(id);
+
+const timer = $("timer");
+const phaseText = $("phase");
+const roundText = $("roundText");
+
+const startBtn = $("startBtn");
+const pauseBtn = $("pauseBtn");
+const resetBtn = $("resetBtn");
+
+// =============================
+// 설정 읽기
+// =============================
+
+function readSettings() {
+
+  workTime = Number($("workInput").value);
+  restTime = Number($("restInput").value);
+  maxRounds = Number($("roundInput").value);
+
+  if (
+    !Number.isInteger(workTime) ||
+    !Number.isInteger(restTime) ||
+    !Number.isInteger(maxRounds) ||
+    workTime < 1 || workTime > 10800 ||
+    restTime < 1 || restTime > 10800 ||
+    maxRounds < 1 || maxRounds > 20
+  ) {
+    alert("시간은 1~10800초, 라운드는 1~20회로 설정해 주세요.");
+    return false;
+  }
+
+  return true;
+}
+
+// =============================
+// 타이머 표시
+// =============================
+
+function formatTime(seconds) {
+
+  const min = Math.floor(seconds / 60);
+  const sec = seconds % 60;
+
+  return (
+    String(min).padStart(2,"0") +
+    ":" +
+    String(sec).padStart(2,"0")
+  );
+}
+
+function updateTimer() {
+
+  timer.textContent = formatTime(remaining);
+
+  const percent = duration > 0
+    ? ((duration - remaining) / duration) * 100
+    : 0;
+
+  $("timerBar").style.width = percent + "%";
+
+  roundText.textContent =
+    `ROUND ${currentRound} / ${maxRounds}`;
+
+}
+
+// =============================
+// 화면 상태
+// =============================
+
+function setPhase(nextPhase, seconds) {
+
+  phase = nextPhase;
+  duration = seconds;
+  remaining = seconds;
+
+  if (phase === "work") {
+
+    phaseText.textContent = "🔥 WORK OUT";
+    phaseText.style.color = "#45f0ad";
+
+  } else {
+
+    phaseText.textContent = "💤 REST TIME";
+    phaseText.style.color = "#9b70ff";
+
+  }
+
+  updateTimer();
+
+}
+
+// =============================
+// 타이머 실행
+// =============================
+
+function startTimer() {
+
+  if (isRunning) return;
+
+  if (phase === "ready" || phase === "finished") {
+
+    if (!readSettings()) return;
+
+    currentRound = 1;
+    setPhase("work", workTime);
+
+  }
+
+  isRunning = true;
+
+  startBtn.disabled = true;
+  pauseBtn.disabled = false;
+
+  startBtn.textContent = "▶ RUNNING";
+
+  timerInterval = setInterval(() => {
+
+    if (!isRunning) return;
+
+    remaining--;
+
+    updateTimer();
+
+    if (remaining <= 0) {
+      nextPhase();
+    }
+
+  }, 1000);
+
+}
+
+// =============================
+// 운동 / 휴식 전환
+// =============================
+
+function nextPhase() {
+
+  if (phase === "work") {
+
+    if (currentRound >= maxRounds) {
+
+      finishQuest();
+      return;
+
+    }
+
+    setPhase("rest", restTime);
+
+  } else if (phase === "rest") {
+
+    currentRound++;
+
+    setPhase("work", workTime);
+
+  }
+
+}
+
+// =============================
+// 일시정지
+// =============================
+
+function pauseTimer() {
+
+  if (!isRunning) return;
+
+  isRunning = false;
+
+  clearInterval(timerInterval);
+  timerInterval = null;
+
+  startBtn.disabled = false;
+  pauseBtn.disabled = true;
+
+  startBtn.textContent = "▶ RESUME";
+
+  phaseText.textContent = "Ⅱ PAUSED";
+
+}
+
+// =============================
+// 초기화
+// =============================
+
+function resetTimer() {
+
+  isRunning = false;
+
+  clearInterval(timerInterval);
+  timerInterval = null;
+
+  phase = "ready";
+  currentRound = 0;
+
+  if (!readSettings()) {
+    workTime = 30;
+    restTime = 15;
+    maxRounds = 3;
+
+    $("workInput").value = 30;
+    $("restInput").value = 15;
+    $("roundInput").value = 3;
+  }
+
+  remaining = workTime;
+  duration = workTime;
+
+  phaseText.textContent = "READY";
+  phaseText.style.color = "#45f0ad";
+
+  startBtn.disabled = false;
+  pauseBtn.disabled = true;
+
+  startBtn.textContent = "▶ START";
+
+  updateTimer();
+
+}
+
+// =============================
+// 퀘스트 완료 및 경험치
+// =============================
+
+function finishQuest() {
+
+  isRunning = false;
+
+  clearInterval(timerInterval);
+  timerInterval = null;
+
+  phase = "finished";
+
+  // 완료 보상
+  const reward = maxRounds * 20;
+
+  data.exp += reward;
+  data.total++;
+
+  data.history.unshift({
+    date: today(),
+    exp: reward,
+    rounds: maxRounds,
+    time: new Date().toLocaleTimeString("ko-KR", {
+      hour: "2-digit",
+      minute: "2-digit"
+    })
+  });
+
+  data.history = data.history.slice(0, 100);
+
+  saveData();
+  updateProfile();
+
+  phaseText.textContent = "🏆 QUEST COMPLETE!";
+  phaseText.style.color = "#ffe45c";
+
+  timer.textContent = "CLEAR!";
+
+  $("timerBar").style.width = "100%";
+
+  roundText.textContent =
+    `ALL ${maxRounds} ROUNDS COMPLETE`;
+
+  startBtn.disabled = false;
+  pauseBtn.disabled = true;
+
+  startBtn.textContent = "▶ NEW QUEST";
+
+  alert(
+    `🎉 운동 퀘스트 완료!\n\n+${reward} EXP 획득!\n다음 퀘스트에 도전해 보세요!`
+  );
+
+}
+
+// =============================
+// 레벨 및 경험치
+// =============================
+
+function updateProfile() {
+
+  const level = Math.floor(data.exp / 100) + 1;
+  const expInLevel = data.exp % 100;
+
+  $("levelText").textContent =
+    `LEVEL ${level}`;
+
+  $("expText").textContent =
+    `${expInLevel} / 100 EXP`;
+
+  $("expBar").style.width =
+    expInLevel + "%";
+
+  $("totalExp").textContent = data.exp;
+
+  $("totalCount").textContent = data.total;
+
+  const todayCount = data.history.filter(
+    item => item.date === today()
+  ).length;
+
+  $("todayCount").textContent = todayCount;
+
+  renderHistory();
+
+}
+
+// =============================
+// 운동 기록 표시
+// =============================
+
+function renderHistory() {
+
+  const history = $("history");
+
+  if (data.history.length === 0) {
+
+    history.innerHTML =
+      '<div class="empty">아직 완료한 퀘스트가 없어요.</div>';
+
+    return;
+
+  }
+
+  history.innerHTML = "";
+
+  data.history.slice(0, 10).forEach(item => {
+
+    const div = document.createElement("div");
+
+    div.className = "history-item";
+
+    const left = document.createElement("span");
+    const right = document.createElement("span");
+
+    left.textContent =
+      `🏅 ${item.date} · ${item.rounds} ROUND`;
+
+    right.textContent =
+      `+${item.exp} EXP`;
+
+    div.append(left, right);
+
+    history.appendChild(div);
+
+  });
+
+}
+
+// =============================
+// 버튼 이벤트
+// =============================
+
+startBtn.addEventListener("click", startTimer);
+
+pauseBtn.addEventListener("click", pauseTimer);
+
+resetBtn.addEventListener("click", resetTimer);
+
+// 설정 변경 시 준비 상태 갱신
+[
+  "workInput",
+  "restInput",
+  "roundInput"
+].forEach(id => {
+
+  $(id).addEventListener("change", () => {
+
+    if (isRunning || phase === "rest" || phase === "work") {
+      return;
+    }
+
+    resetTimer();
+
+  });
+
+});
+
+// =============================
+// 최초 실행
+// =============================
+
+updateProfile();
+resetTimer();
+
+</script>
+
+</body>
+</html>
+
